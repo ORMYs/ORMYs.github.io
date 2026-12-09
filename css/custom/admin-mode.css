@@ -1,0 +1,132 @@
+.admin-mode {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #d5dbe2;
+}
+
+.admin-mode dialog {
+  --admin-accent: #146586;
+  box-sizing: border-box;
+  width: min(25rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: 1.35rem;
+  border: 1px solid #d5dbe2;
+  border-radius: 10px;
+  color: #2c3740;
+  background: #fff;
+}
+
+.admin-mode dialog::backdrop {
+  background: rgb(18 22 31 / 65%);
+}
+
+.admin-mode #admin-mode-title {
+  margin: 0 0 1rem;
+  font-size: 1.3rem;
+}
+
+.admin-mode button,
+.admin-mode #admin-password {
+  box-sizing: border-box;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  font: inherit;
+  padding: .4rem .75rem;
+}
+
+.admin-mode button {
+  cursor: pointer;
+}
+
+.admin-mode button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+.admin-mode #admin-password {
+  display: block;
+  width: 100%;
+  margin-top: .35rem;
+}
+
+.admin-mode .admin-pattern {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  max-width: 13.5rem;
+  aspect-ratio: 1;
+  margin: .5rem auto;
+  border: 1px solid #d5dbe2;
+  border-radius: 8px;
+  color: var(--admin-accent);
+  touch-action: none;
+  user-select: none;
+}
+
+.admin-mode .admin-pattern canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.admin-mode .admin-pattern button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 0;
+}
+
+.admin-mode .admin-pattern button::before {
+  content: '';
+  width: .9rem;
+  height: .9rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.admin-mode .admin-pattern button[aria-pressed='true']::before {
+  background: currentColor;
+}
+
+.admin-mode .admin-mode-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: .5rem;
+  margin-top: .75rem;
+}
+
+.admin-mode #admin-mode-submit {
+  color: white;
+  background: #146586;
+  border-color: #146586;
+}
+
+.admin-mode #admin-mode-error {
+  color: #af2222;
+  margin: .5rem 0 0;
+}
+
+.admin-mode #admin-mode-error:empty {
+  display: none;
+}
+
+html[data-theme='dark'] .admin-mode dialog {
+  --admin-accent: #8cdaff;
+  background: #1e2430;
+  color: #e2e8f0;
+}
+
+html[data-theme='dark'] .admin-mode .admin-pattern button[aria-pressed='false']::before {
+  background: #1e2430;
+}
+
+html[data-theme='dark'] .admin-mode #admin-mode-error {
+  color: #ffb4b4 !important;
+}

@@ -14,7 +14,7 @@
 <meta property="og:description" content="input[name&#x3D;&quot;about-tabs&quot;] { display: none; } .tab-nav { display: flex; border-bottom: 2px solid #eee; margin-bottom: 20px; } .tab-nav label { padding: 10px 20px; cursor: pointer; font-weight: bold; co">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-06-18T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-06-30T16:52:45.123Z">
+<meta property="article:modified_time" content="2026-12-09T08:15:23.073Z">
 <meta property="article:author" content="Leo Ormys">
 <meta property="article:tag" content="Leo Ormys">
 <meta property="article:tag" content="Territory Of Ormys">
@@ -31,6 +31,11 @@
   
 <link rel="stylesheet" href="/css/style.css">
 
+  
+    
+<link rel="stylesheet" href="/css/custom/admin-mode.css">
+
+  
   
     
 <link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
@@ -264,10 +269,58 @@ input[name="about-tabs"] { display: none; }
 <p>再次感谢光临我的博客，祝你好运。</p>
 </div>
 </div>
+
+        
+          <div class="admin-mode" lang="zh-CN">
+  <button type="button" id="admin-mode-toggle">管理员模式</button>
+  <p id="admin-mode-status" role="status" hidden></p>
+  <dialog id="admin-mode-dialog" aria-labelledby="admin-mode-title">
+    <form id="admin-mode-form" method="dialog">
+      <h2 id="admin-mode-title">管理员模式</h2>
+      <div id="admin-password-step">
+        <label for="admin-password">管理员密码</label>
+        <input type="password" id="admin-password" autocomplete="current-password" autofocus>
+      </div>
+      <div id="admin-pattern-step" hidden>
+        <p id="admin-pattern-hint">用鼠标或手指连接至少四个点，也可以按顺序点击。</p>
+        <div class="admin-pattern" role="group" aria-labelledby="admin-pattern-hint">
+          <canvas id="admin-pattern-lines" aria-hidden="true"></canvas>
+          
+            <button type="button" data-admin-point="1" aria-label="点 1" aria-pressed="false"></button>
+          
+            <button type="button" data-admin-point="2" aria-label="点 2" aria-pressed="false"></button>
+          
+            <button type="button" data-admin-point="3" aria-label="点 3" aria-pressed="false"></button>
+          
+            <button type="button" data-admin-point="4" aria-label="点 4" aria-pressed="false"></button>
+          
+            <button type="button" data-admin-point="5" aria-label="点 5" aria-pressed="false"></button>
+          
+            <button type="button" data-admin-point="6" aria-label="点 6" aria-pressed="false"></button>
+          
+            <button type="button" data-admin-point="7" aria-label="点 7" aria-pressed="false"></button>
+          
+            <button type="button" data-admin-point="8" aria-label="点 8" aria-pressed="false"></button>
+          
+            <button type="button" data-admin-point="9" aria-label="点 9" aria-pressed="false"></button>
+          
+        </div>
+        <button type="button" id="admin-pattern-reset">重画</button>
+      </div>
+      <p id="admin-mode-error" role="alert"></p>
+      <div class="admin-mode-actions">
+        <button type="button" id="admin-mode-cancel">取消</button>
+        <button type="submit" id="admin-mode-submit">下一步</button>
+      </div>
+    </form>
+  </dialog>
+</div>
+
+        
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://ormys.github.io/about/index.html" data-id="cuidOUtLxJVGFi0CfZEdxSRub" data-title="About Me" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="https://ormys.github.io/about/index.html" data-id="cuidLk9UQKNRBB-DxavGizdY3" data-title="About Me" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -277,6 +330,7 @@ input[name="about-tabs"] { display: none; }
     
   
 </article>
+
 
 </section>
         
@@ -328,6 +382,10 @@ input[name="about-tabs"] { display: none; }
       <ul>
         
           <li>
+            <a href="/2026/12/09/%E5%BD%92%E6%A1%A3001/20261209/">归档001-20261209</a>
+          </li>
+        
+          <li>
             <a href="/2026/12/07/%E5%BD%92%E6%A1%A3001/%E5%BA%8F/">归档001-序</a>
           </li>
         
@@ -341,10 +399,6 @@ input[name="about-tabs"] { display: none; }
         
           <li>
             <a href="/2026/08/03/daily/20260803-1/">足球人十宗罪</a>
-          </li>
-        
-          <li>
-            <a href="/2026/07/23/daily/20260723-4/">2016年底，美国《华盛顿邮报》评出的最新世界十大奢侈品</a>
           </li>
         
       </ul>
@@ -410,6 +464,10 @@ input[name="about-tabs"] { display: none; }
 
 
 <script src="/js/script.js"></script>
+
+
+  <script defer src="/js/admin-mode.js" data-admin-vault="/admin-mode/vault.json"></script>
+
 
 
 
